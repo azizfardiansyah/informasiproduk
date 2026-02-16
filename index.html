@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informasi Produk — KRESA</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3348;
+    --purple: #7c6ff7;
+    --purple-light: #a59dff;
+    --teal: #2dd4bf;
+    --green: #22c55e;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --orange: #fb923c;
+    --blue: #60a5fa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #475569;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Topbar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .topbar-title { font-weight: 700; font-size: 15px; }
+
+  .topbar-live {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 40px 24px 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub { color: var(--muted); font-size: 13px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 24px 32px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tab:hover { color: var(--text); border-color: var(--dim); }
+
+  .tab.t1.active { background: rgba(96,165,250,0.12); border-color: var(--blue); color: var(--blue); }
+  .tab.t2.active { background: rgba(45,212,191,0.12); border-color: var(--teal); color: var(--teal); }
+  .tab.t3.active { background: rgba(251,191,36,0.12); border-color: var(--yellow); color: var(--yellow); }
+
+  /* Content */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeUp 0.35s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Product header */
+  .prod-header {
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ph-blue   { background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.2); }
+  .ph-teal   { background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.2); }
+  .ph-yellow { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); }
+
+  .prod-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .pi-blue   { background: rgba(96,165,250,0.15); }
+  .pi-teal   { background: rgba(45,212,191,0.15); }
+  .pi-yellow { background: rgba(251,191,36,0.15); }
+
+  .prod-name { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .prod-akad { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .prod-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .c-blue   { color: var(--blue); }
+  .c-teal   { color: var(--teal); }
+  .c-yellow { color: var(--yellow); }
+
+  /* Section */
+  .section { margin-bottom: 20px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding-left: 2px;
+  }
+
+  /* Info card */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .info-card:hover { border-color: var(--dim); }
+
+  .info-card-title {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .info-card-body strong { color: var(--text); }
+
+  /* List items */
+  .item-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .item-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .dot-blue   { background: var(--blue); }
+  .dot-teal   { background: var(--teal); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-green  { background: var(--green); }
+  .dot-red    { background: var(--red); }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .tag-blue   { background: rgba(96,165,250,0.1);  color: var(--blue); }
+  .tag-teal   { background: rgba(45,212,191,0.1);  color: var(--teal); }
+  .tag-yellow { background: rgba(251,191,36,0.1);  color: var(--yellow); }
+  .tag-green  { background: rgba(34,197,94,0.1);   color: var(--green); }
+  .tag-red    { background: rgba(248,113,113,0.1); color: var(--red); }
+  .tag-orange { background: rgba(251,146,60,0.1);  color: var(--orange); }
+
+  /* Formula row */
+  .formula {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  .formula-part { font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+  .formula-op   { color: var(--dim); font-size: 16px; font-weight: 700; }
+
+  .fp-blue   { background: rgba(96,165,250,0.12); color: var(--blue); }
+  .fp-teal   { background: rgba(45,212,191,0.12); color: var(--teal); }
+  .fp-yellow { background: rgba(251,191,36,0.12); color: var(--yellow); }
+  .fp-green  { background: rgba(34,197,94,0.12);  color: var(--green); }
+  .fp-purple { background: rgba(124,111,247,0.12); color: var(--purple-light); }
+
+  /* Warning card */
+  .warn-card {
+    background: rgba(248,113,113,0.06);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+
+  .warn-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .warn-card-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* OK card */
+  .ok-card {
+    background: rgba(34,197,94,0.06);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+
+  .ok-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .ok-card-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, rgba(124,111,247,0.12), rgba(45,212,191,0.08));
+    border: 1px solid rgba(124,111,247,0.25);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .cta-text { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+  .cta-sub  { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .cta-btn:hover { background: var(--purple-light); transform: translateY(-2px); }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>💼</span>
+  <span class="topbar-title">Produk KRESA</span>
+  <div class="topbar-live">
+    <div class="live-dot"></div>
+    LIVE
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Informasi Produk</h1>
+  <p class="hero-sub">Pembiayaan Syariah · Jual Beli · Dana Talang · Gadai</p>
+</div>
+
+<div class="tabs">
+  <div class="tab t1 active" onclick="showTab('murabahah', 0)">🛒 Jual Beli</div>
+  <div class="tab t2"        onclick="showTab('wakalah', 1)">💵 Dana Talang</div>
+  <div class="tab t3"        onclick="showTab('rahn', 2)">💎 Gadai</div>
+</div>
+
+<div class="content">
+
+  <!-- ======= MURABAHAH ======= -->
+  <div class="tab-pane active" id="murabahah">
+
+    <div class="prod-header ph-blue">
+      <div class="prod-icon pi-blue">🛒</div>
+      <div>
+        <div class="prod-akad c-blue">Akad Murabahah</div>
+        <div class="prod-name">Jual Beli</div>
+        <div class="prod-desc">Pembiayaan barang dengan sistem jual beli syariah — owner beli barang atas permintaan nasabah, nasabah angsur sesuai harga yang disepakati di awal.</div>
+      </div>
+    </div>
+
+    <!-- Cara kerja -->
+    <div class="section">
+      <div class="section-title">Cara Kerja</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-blue"></div><span>Nasabah mengajukan barang yang ingin dibeli</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Owner membeli barang tersebut atas nama sendiri</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Owner menjual ke nasabah dengan harga pokok + margin yang disepakati di awal</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Nasabah membayar secara angsuran bulanan sesuai tenor</span></div>
+        </div>
+        <div class="formula">
+          <span class="formula-part fp-blue">Harga Beli</span>
+          <span class="formula-op">+</span>
+          <span class="formula-part fp-purple">Margin</span>
+          <span class="formula-op">=</span>
+          <span class="formula-part fp-green">Harga Jual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ketentuan pembayaran -->
+    <div class="section">
+      <div class="section-title">Ketentuan Pembayaran</div>
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-card-title">📅 Cicilan</div>
+          <div class="info-card-body">Dibayar setiap bulan pada tanggal yang disepakati saat akad. Jumlah cicilan tetap selama tenor berlangsung.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">📋 Transparansi</div>
+          <div class="info-card-body">Harga beli dan margin diketahui nasabah sejak awal. <strong>Tidak ada biaya tersembunyi.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Denda -->
+    <div class="section">
+      <div class="section-title">Keterlambatan Pembayaran</div>
+      <div class="warn-card">
+        <div class="warn-card-title">⚠️ Denda Keterlambatan</div>
+        <div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong> dari tanggal jatuh tempo, dikenakan denda <strong>Rp 2.500 per hari</strong> keterlambatan.</div>
+      </div>
+      <div class="ok-card">
+        <div class="ok-card-title">✓ Dana Denda untuk Sosial</div>
+        <div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah. Owner mencatat dan melaporkan penyalurannya.</div>
+      </div>
+    </div>
+
+    <!-- Ketentuan lain -->
+    <div class="section">
+      <div class="section-title">Ketentuan Penting</div>
+      <div class="info-card">
+        <div class="info-card-title">📦 Barang & Garansi</div>
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-blue"></div><span>Setelah barang diterima, risiko kerusakan dan kehilangan menjadi tanggung jawab nasabah</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Garansi mengikuti garansi resmi pabrik/distributor — klaim langsung ke service center resmi</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Owner tidak memberikan garansi tambahan di luar garansi pabrik</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-blue"></div><span>Barang dapat dijual melalui musyawarah dengan ahli waris</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Hasil penjualan digunakan untuk melunasi sisa hutang terlebih dahulu</span></div>
+          <div class="item"><div class="item-dot dot-blue"></div><span>Kelebihan hasil penjualan diserahkan kepada ahli waris yang sah</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🏛 Penyelesaian Sengketa</div>
+        <div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai kesepakatan, melalui <strong>Badan Arbitrase Syariah Nasional (Basyarnas)</strong> — keputusan bersifat final dan mengikat.</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-text">Tertarik dengan produk Jual Beli?</div>
+      <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+      <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+    </div>
+
+  </div>
+
+  <!-- ======= WAKALAH ======= -->
+  <div class="tab-pane" id="wakalah">
+
+    <div class="prod-header ph-teal">
+      <div class="prod-icon pi-teal">💵</div>
+      <div>
+        <div class="prod-akad c-teal">Akad Wakalah bil Ujrah</div>
+        <div class="prod-name">Dana Talang</div>
+        <div class="prod-desc">Owner bertindak sebagai wakil untuk membayar kebutuhan nasabah, nasabah mengembalikan dana talangan beserta ujrah (upah jasa) yang disepakati.</div>
+      </div>
+    </div>
+
+    <!-- Cara kerja -->
+    <div class="section">
+      <div class="section-title">Cara Kerja</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-teal"></div><span>Nasabah memberikan kuasa kepada owner untuk membayar kebutuhannya</span></div>
+          <div class="item"><div class="item-dot dot-teal"></div><span>Owner membayar dan mengurus proses sampai selesai</span></div>
+          <div class="item"><div class="item-dot dot-teal"></div><span>Nasabah mengembalikan dana talangan + ujrah secara cicilan</span></div>
+        </div>
+        <div class="formula">
+          <span class="formula-part fp-teal">Dana Talangan</span>
+          <span class="formula-op">+</span>
+          <span class="formula-part fp-purple">Ujrah</span>
+          <span class="formula-op">=</span>
+          <span class="formula-part fp-green">Total Kewajiban</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Perbedaan penting -->
+    <div class="section">
+      <div class="section-title">Yang Perlu Dipahami</div>
+      <div class="two-col">
+        <div class="ok-card">
+          <div class="ok-card-title">✓ Dana Talangan</div>
+          <div class="ok-card-body">Bukan pinjaman berbunga. Nasabah hanya mengembalikan <strong>nominal yang sama</strong> — tidak ada tambahan atas dana talangan itu sendiri.</div>
+        </div>
+        <div class="ok-card">
+          <div class="ok-card-title">✓ Ujrah (Upah Jasa)</div>
+          <div class="ok-card-body"><strong>Berdiri sendiri</strong> — merupakan kompensasi atas jasa pengurusan, bukan bunga, dan tidak dikaitkan dengan jumlah atau waktu.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pembayaran -->
+    <div class="section">
+      <div class="section-title">Ketentuan Pembayaran</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-teal"></div><span>Pembayaran dilakukan secara cicilan bulanan pada tanggal yang disepakati</span></div>
+          <div class="item"><div class="item-dot dot-teal"></div><span>Jumlah cicilan tetap — tanpa tambahan atau perubahan nilai apapun</span></div>
+          <div class="item"><div class="item-dot dot-teal"></div><span>Melalui transfer rekening yang ditunjuk atau tunai sesuai kesepakatan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Denda -->
+    <div class="section">
+      <div class="section-title">Keterlambatan Pembayaran</div>
+      <div class="warn-card">
+        <div class="warn-card-title">⚠️ Denda Keterlambatan</div>
+        <div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong> dari tanggal jatuh tempo, dikenakan denda <strong>Rp 2.500 per hari</strong> keterlambatan.</div>
+      </div>
+      <div class="ok-card">
+        <div class="ok-card-title">✓ Dana Denda untuk Sosial</div>
+        <div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah.</div>
+      </div>
+    </div>
+
+    <!-- Ketentuan lain -->
+    <div class="section">
+      <div class="section-title">Ketentuan Penting</div>
+      <div class="info-card">
+        <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-teal"></div><span>Kewajiban pelunasan sisa dana talangan beralih kepada ahli waris yang sah</span></div>
+          <div class="item"><div class="item-dot dot-teal"></div><span>Ahli waris wajib melunasi seluruh sisa kewajiban sesuai catatan pembukuan</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🏛 Penyelesaian Sengketa</div>
+        <div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai, melalui <strong>Basyarnas</strong> — keputusan final dan mengikat.</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-text">Butuh Dana Talangan?</div>
+      <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+      <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+    </div>
+
+  </div>
+
+  <!-- ======= RAHN ======= -->
+  <div class="tab-pane" id="rahn">
+
+    <div class="prod-header ph-yellow">
+      <div class="prod-icon pi-yellow">💎</div>
+      <div>
+        <div class="prod-akad c-yellow">Akad Qardh + Rahn + Ujrah</div>
+        <div class="prod-name">Gadai Syariah</div>
+        <div class="prod-desc">Nasabah mendapatkan pinjaman dengan menyerahkan barang jaminan. Pinjaman tanpa bunga, biaya yang ada adalah ujrah penjagaan barang — bukan riba.</div>
+      </div>
+    </div>
+
+    <!-- 3 akad -->
+    <div class="section">
+      <div class="section-title">3 Akad dalam Satu Produk</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Qardh</strong> — Pinjaman tanpa bunga. Nasabah hanya wajib mengembalikan nominal yang dipinjam</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Rahn</strong> — Barang jaminan diserahkan ke owner selama masa gadai sebagai penguat akad</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Ujrah</strong> — Biaya penjagaan barang jaminan, berdiri sendiri dan bukan bunga</span></div>
+        </div>
+        <div class="formula">
+          <span class="formula-part fp-yellow">Pinjaman Pokok</span>
+          <span class="formula-op">+</span>
+          <span class="formula-part fp-purple">Biaya Penjagaan</span>
+          <span class="formula-op">=</span>
+          <span class="formula-part fp-green">Total Kewajiban</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barang jaminan -->
+    <div class="section">
+      <div class="section-title">Ketentuan Barang Jaminan</div>
+      <div class="two-col">
+        <div class="info-card">
+          <div class="info-card-title">✓ Hak Nasabah</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-green"></div><span>Barang tetap milik nasabah</span></div>
+            <div class="item"><div class="item-dot dot-green"></div><span>Owner wajib jaga barang dengan baik</span></div>
+            <div class="item"><div class="item-dot dot-green"></div><span>Barang kembali setelah lunas (maks. 3 hari kerja)</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">⚠️ Ketentuan</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Nasabah tidak bisa pakai barang selama gadai</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Owner tidak boleh manfaatkan tanpa izin</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Nasabah jamin barang milik sah & bebas sengketa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pembayaran -->
+    <div class="section">
+      <div class="section-title">Ketentuan Pembayaran</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Nasabah dapat melunasi kapan saja sebelum jatuh tempo</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Cicilan bulanan pada tanggal yang disepakati</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Melalui transfer atau tunai sesuai kesepakatan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Denda -->
+    <div class="section">
+      <div class="section-title">Keterlambatan Pembayaran</div>
+      <div class="warn-card">
+        <div class="warn-card-title">⚠️ Denda Keterlambatan</div>
+        <div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong> dari tanggal jatuh tempo, dikenakan denda <strong>Rp 2.500 per hari</strong>. Biaya penjagaan tertunggak dapat dipotong dari nilai barang jaminan saat dijual.</div>
+      </div>
+      <div class="ok-card">
+        <div class="ok-card-title">✓ Dana Denda untuk Sosial</div>
+        <div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah.</div>
+      </div>
+    </div>
+
+    <!-- Wanprestasi -->
+    <div class="section">
+      <div class="section-title">Jika Tidak Lunas Sampai Jatuh Tempo</div>
+      <div class="info-card">
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-red"></div><span>Owner memberikan peringatan tertulis <strong>3 kali dalam 30 hari</strong></span></div>
+          <div class="item"><div class="item-dot dot-red"></div><span>Jika tetap tidak dilunasi setelah peringatan ketiga, barang jaminan dijual</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Hasil penjualan digunakan untuk: lunasi pinjaman pokok → biaya penjagaan tertunggak → biaya penjualan</span></div>
+          <div class="item"><div class="item-dot dot-green"></div><span><strong>Sisa hasil penjualan dikembalikan kepada nasabah</strong></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ketentuan lain -->
+    <div class="section">
+      <div class="section-title">Ketentuan Penting</div>
+      <div class="info-card">
+        <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+        <div class="info-card-body item-list">
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Ahli waris berhak melunasi sisa hutang dan biaya penjagaan</span></div>
+          <div class="item"><div class="item-dot dot-yellow"></div><span>Jika ahli waris tidak bersedia, barang gadai dijual sesuai ketentuan syariah</span></div>
+          <div class="item"><div class="item-dot dot-green"></div><span>Kelebihan hasil penjualan diserahkan kepada ahli waris yang sah</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title">🏛 Penyelesaian Sengketa</div>
+        <div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai, melalui <strong>Basyarnas</strong> — keputusan final dan mengikat.</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-text">Mau Gadaikan Barang?</div>
+      <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+      <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function showTab(id, idx) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = document.querySelectorAll('.tab');
+    tabs[idx].classList.add('active');
+  }
+</script>
+</body>
+</html>
